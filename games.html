@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Каталог игр</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <nav><button id="menu" aria-expanded="false">Меню</button>
+        <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="games.html">Игры</a></li>
+            <li><a href="scores.html">Рекорды</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+            <li><a href="admin.html">Администрирование</a></li>
+        </ul>
+    </nav>
+    <aside id="auth"></aside>
+    <main>
+        <h1>Каталог игр</h1>
+        <form id="filters"><input name="search" placeholder="Поиск" aria-label="Поиск"><select name="genre"
+                aria-label="Жанр">
+                <option value="">Все жанры</option>
+                <option>Песочница</option>
+                <option>Экшен</option>
+                <option>Шутер</option>
+                <option>RPG</option>
+                <option>Приключения</option>
+            </select><input name="min" type="number" min="0" max="10" value="0" aria-label="Минимальный рейтинг"><select
+                name="sort" aria-label="Сортировка">
+                <option value="title">По названию</option>
+                <option value="rating">По рейтингу</option>
+            </select></form>
+        
+        <div id="games" class="card-container"></div>
+        <dialog id="edit">
+            <h2>Редактирование</h2>
+            <form><input type="hidden" name="id"><input name="title" placeholder="Название" aria-label="Название"
+                    required maxlength="100"><input name="genre" placeholder="Жанр" aria-label="Жанр" required
+                    maxlength="50"><input name="rating" type="number" min="0" max="10" step="0.1" placeholder="Рейтинг"
+                    aria-label="Рейтинг" required><input name="imageUrl" placeholder="HTTPS-ссылка на изображение"
+                    aria-label="Изображение"><button>Сохранить</button><button type="button"
+                    onclick="this.closest('dialog').close()">Отмена</button></form>
+        </dialog>
+    </main>
+    <script type="module" src="js/index.js"></script>
+</body>
+
+</html>

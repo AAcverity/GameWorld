@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Администрирование</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <nav><button id="menu" aria-expanded="false">Меню</button>
+        <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="games.html">Игры</a></li>
+            <li><a href="scores.html">Рекорды</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+            <li><a href="admin.html">Администрирование</a></li>
+        </ul>
+    </nav>
+    <aside id="auth"></aside>
+    <main>
+        <h1>Администрирование</h1>
+        <p id="stats"></p><a href="games.html">Управление каталогом</a>
+    
+    <section id="admin-panel" hidden>
+        <h2>Добавить игру</h2>
+        <form id="gameForm"><input name="title" placeholder="Название" aria-label="Название" required
+                maxlength="100"><input name="genre" placeholder="Жанр" aria-label="Жанр" required maxlength="50"><input
+                name="rating" type="number" min="0" max="10" step="0.1" placeholder="Рейтинг" aria-label="Рейтинг"
+                required><input name="imageUrl" placeholder="HTTPS-ссылка на изображение"
+                aria-label="Изображение"><button>Сохранить</button></form>
+    <h2>Управление играми</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Название</th>
+                <th>Жанр</th>
+                <th>Рейтинг</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody id="admin-games"></tbody>
+    </table>
+    <button id="export-csv">Экспорт в CSV</button>
+</section></main>
+    <script type="module" src="js/index.js"></script>
+</body>
+
+</html>
